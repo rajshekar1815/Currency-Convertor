@@ -1,0 +1,9 @@
+{
+  "name": "currency-convertor",
+  "version": "1.0.0",
+  "description": "Currency converter with historical rate comparison",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "dev": "npx serve . -p 3000"
+  }
+}

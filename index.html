@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__icon" aria-hidden="true">💱</span>
+        <div>
+          <h1>Currency Converter</h1>
+          <p class="header__tagline">Convert & compare exchange rates over time</p>
+        </div>
+      </div>
+      <div class="header__meta" id="lastUpdated">Loading rates…</div>
+    </header>
+
+    <main class="main">
+      <!-- Converter -->
+      <section class="card card--converter" aria-labelledby="converter-heading">
+        <h2 id="converter-heading">Convert Currency</h2>
+
+        <form id="converterForm" class="converter">
+          <div class="converter__row">
+            <label class="field">
+              <span class="field__label">Amount</span>
+              <input type="number" id="amount" value="1" min="0" step="any" required />
+            </label>
+          </div>
+
+          <div class="converter__currencies">
+            <label class="field field--grow">
+              <span class="field__label">From</span>
+              <select id="fromCurrency" aria-label="From currency"></select>
+            </label>
+
+            <button type="button" class="swap-btn" id="swapBtn" title="Swap currencies" aria-label="Swap currencies">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 16V4M7 4L3 8M7 4L11 8"/>
+                <path d="M17 8V20M17 20L21 16M17 20L13 16"/>
+              </svg>
+            </button>
+
+            <label class="field field--grow">
+              <span class="field__label">To</span>
+              <select id="toCurrency" aria-label="To currency"></select>
+            </label>
+          </div>
+
+          <div class="result" id="result" aria-live="polite">
+            <span class="result__label">Converted amount</span>
+            <span class="result__value" id="resultValue">—</span>
+            <span class="result__rate" id="resultRate"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Historical comparison -->
+      <section class="card card--history" aria-labelledby="history-heading">
+        <div class="card__header-row">
+          <h2 id="history-heading">Rate Comparison</h2>
+          <div class="period-tabs" role="tablist" aria-label="Comparison period">
+            <button type="button" class="period-tab active" data-days="7" role="tab" aria-selected="true">7 days</button>
+            <button type="button" class="period-tab" data-days="14" role="tab" aria-selected="false">14 days</button>
+            <button type="button" class="period-tab" data-days="30" role="tab" aria-selected="false">30 days</button>
+          </div>
+        </div>
+
+        <p class="history__subtitle" id="historySubtitle">Exchange rate trend</p>
+
+        <div class="chart-wrap">
+          <canvas id="rateChart" aria-label="Exchange rate chart"></canvas>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat">
+            <span class="stat__label">Current</span>
+            <span class="stat__value" id="statCurrent">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Lowest</span>
+            <span class="stat__value stat__value--low" id="statLow">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Highest</span>
+            <span class="stat__value stat__value--high" id="statHigh">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Change</span>
+            <span class="stat__value" id="statChange">—</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="history-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Rate</th>
+                <th>Converted (1 unit)</th>
+                <th>vs Previous</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Multi-currency compare -->
+      <section class="card card--compare" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Compare Currencies</h2>
+        <p class="compare__hint">See how much 1 unit of your base currency equals in other currencies today.</p>
+
+        <label class="field field--inline">
+          <span class="field__label">Base currency</span>
+          <select id="baseCurrency"></select>
+        </label>
+
+        <div class="compare-grid" id="compareGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Rates provided by <a href="https://www.frankfurter.app/" target="_blank" rel="noopener">Frankfurter</a> (ECB data). For reference only.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
