@@ -1,6 +1,8 @@
+Inter ID: CITS6474
 # Currency Converter
 
 A web application to convert between currencies and compare exchange rates over the last few days. Built with vanilla HTML, CSS, and JavaScript — no build step required.
+
 
 ## Features
 
